@@ -1,0 +1,6 @@
+{
+  "name": "AADHYA NEWS Admin Dashboard",
+  "description": "Editorial admin dashboard and newsroom management console for the AADHYA NEWS Telugu news Android application.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,348 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Telugu", system-ui, -apple-system, sans-serif;
+  --font-telugu: "Noto Sans Telugu", "Plus Jakarta Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-crimson-50: #fdf2f2;
+  --color-crimson-100: #fde3e3;
+  --color-crimson-600: #c4161c;
+  --color-crimson-700: #a11015;
+  --color-crimson-800: #850d12;
+  --color-ink-900: #111315;
+  --color-ink-700: #374151;
+  --color-ink-500: #6b7280;
+  --color-canvas: #f8f8f7;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink-900);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.font-telugu {
+  font-family: var(--font-telugu);
+  line-height: 1.65;
+}
+
+[data-telugu-font="noto-sans-telugu"],
+.font-te-noto-sans-telugu {
+  --font-telugu: "Noto Sans Telugu", "Plus Jakarta Sans", sans-serif;
+}
+
+[data-telugu-font="noto-serif-telugu"],
+.font-te-noto-serif-telugu {
+  --font-telugu: "Noto Serif Telugu", "Noto Sans Telugu", serif;
+}
+
+[data-telugu-font="anek-telugu"],
+.font-te-anek-telugu {
+  --font-telugu: "Anek Telugu", "Noto Sans Telugu", sans-serif;
+}
+
+[data-telugu-font="tiro-telugu"],
+.font-te-tiro-telugu {
+  --font-telugu: "Tiro Telugu", "Noto Serif Telugu", serif;
+}
+
+[data-telugu-font="mandali"],
+.font-te-mandali {
+  --font-telugu: "Mandali", "Noto Sans Telugu", sans-serif;
+}
+
+[data-telugu-font="ramabhadra"],
+.font-te-ramabhadra {
+  --font-telugu: "Ramabhadra", "Noto Sans Telugu", sans-serif;
+}
+
+[data-telugu-font="mallanna"],
+.font-te-mallanna {
+  --font-telugu: "Mallanna", "Noto Sans Telugu", sans-serif;
+}
+
+[data-telugu-font="ntr"],
+.font-te-ntr {
+  --font-telugu: "NTR", "Noto Sans Telugu", sans-serif;
+}
+
+[data-telugu-font="baloo-tammudu-2"],
+.font-te-baloo-tammudu-2 {
+  --font-telugu: "Baloo Tammudu 2", "Noto Sans Telugu", sans-serif;
+}
+
+.font-te-noto-sans-telugu,
+.font-te-noto-serif-telugu,
+.font-te-anek-telugu,
+.font-te-tiro-telugu,
+.font-te-mandali,
+.font-te-ramabhadra,
+.font-te-mallanna,
+.font-te-ntr,
+.font-te-baloo-tammudu-2 {
+  font-family: var(--font-telugu);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+.newsroom-prose h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+}
+
+.newsroom-prose h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  margin-top: 1rem;
+  margin-bottom: 0.375rem;
+}
+
+.newsroom-prose p {
+  margin-bottom: 0.75rem;
+  line-height: 1.75;
+}
+
+.newsroom-prose ul {
+  list-style-type: disc;
+  padding-left: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.newsroom-prose ol {
+  list-style-type: decimal;
+  padding-left: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.newsroom-prose blockquote {
+  padding: 0.75rem 1rem;
+  margin: 0.875rem 0;
+  background-color: #f4f4f5;
+  border: 1px solid #e4e4e7;
+  font-style: italic;
+}
+
+.newsroom-prose a {
+  color: #c4161c;
+  text-decoration: underline;
+}
+
+.newsroom-prose img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1rem auto;
+  border-radius: 0.5rem;
+  border: 1px solid #e5e5e5;
+}
+
+@keyframes introBroadcastLogo {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.84);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes introBroadcastRule {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes introBroadcastSheen {
+  0% {
+    opacity: 0;
+    transform: translate3d(-140%, 0, 0) skewX(-18deg);
+  }
+  20% {
+    opacity: 0.32;
+  }
+  80% {
+    opacity: 0.22;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(160%, 0, 0) skewX(-18deg);
+  }
+}
+
+@keyframes introZoomLogo {
+  0% {
+    opacity: 0;
+    transform: scale(1.24);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes introCurtainLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-102%, 0, 0);
+  }
+}
+
+@keyframes introCurtainRight {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(102%, 0, 0);
+  }
+}
+
+@keyframes introCurtainLogo {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes introMinimalLogo {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes introTextRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes introProgressFill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.intro-broadcast-logo {
+  animation: introBroadcastLogo 620ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+.intro-broadcast-rule {
+  transform-origin: center;
+  animation: introBroadcastRule 560ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+
+.intro-broadcast-sheen {
+  animation: introBroadcastSheen 900ms cubic-bezier(0.4, 0, 0.2, 1) 420ms both;
+}
+
+.intro-zoom-logo {
+  animation: introZoomLogo 760ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both;
+}
+
+.intro-curtain-left {
+  animation: introCurtainLeft 820ms cubic-bezier(0.65, 0, 0.35, 1) 80ms both;
+}
+
+.intro-curtain-right {
+  animation: introCurtainRight 820ms cubic-bezier(0.65, 0, 0.35, 1) 80ms both;
+}
+
+.intro-curtain-logo {
+  animation: introCurtainLogo 640ms cubic-bezier(0.22, 1, 0.36, 1) 280ms both;
+}
+
+.intro-minimal-logo {
+  animation: introMinimalLogo 640ms ease-out 60ms both;
+}
+
+.intro-text-title {
+  animation: introTextRise 520ms cubic-bezier(0.22, 1, 0.36, 1) 360ms both;
+}
+
+.intro-text-subtitle {
+  animation: introTextRise 520ms cubic-bezier(0.22, 1, 0.36, 1) 500ms both;
+}
+
+.intro-progress-fill {
+  transform-origin: left center;
+  animation: introProgressFill var(--intro-duration, 2400ms) linear both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

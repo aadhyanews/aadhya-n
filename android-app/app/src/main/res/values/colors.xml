@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#09090B</color>
+    <color name="news_red">#C8102E</color>
+    <color name="dark_navy">#0D1B2A</color>
+    <color name="splash_bg">#09090B</color>
+</resources>

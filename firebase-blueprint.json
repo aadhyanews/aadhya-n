@@ -1,0 +1,474 @@
+{
+  "entities": {
+    "Admin": {
+      "title": "Admin",
+      "description": "Trusted administrator account registry.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "addedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "addedBy", "createdAt"]
+    },
+    "User": {
+      "title": "User",
+      "description": "Staff and registered user account with assigned RBAC role.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "role": { "type": "string", "enum": ["admin", "editor", "reporter", "viewer"] },
+        "status": { "type": "string", "enum": ["active", "pending", "suspended"] },
+        "avatarUrl": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "status", "createdAt", "updatedAt"]
+    },
+    "Role": {
+      "title": "Role",
+      "description": "Configurable role and permission matrix.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-z0-9_\\-]+$" },
+        "label": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 300 },
+        "permissions": { "type": "array" },
+        "isSystem": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "label", "permissions", "isSystem", "createdAt", "updatedAt"]
+    },
+    "NewsArticle": {
+      "title": "NewsArticle",
+      "description": "Telugu news article aligned with the AADHYA NEWS Android app.",
+      "type": "object",
+      "properties": {
+        "headline": { "type": "string", "minLength": 3, "maxLength": 300 },
+        "shortSummary": { "type": "string", "maxLength": 600 },
+        "content": { "type": "string", "maxLength": 120000 },
+        "teluguFont": { "type": "string", "enum": ["noto-sans-telugu", "noto-serif-telugu", "anek-telugu", "tiro-telugu", "mandali", "ramabhadra", "mallanna", "ntr", "baloo-tammudu-2"] },
+        "slug": { "type": "string", "maxLength": 200 },
+        "coverImage": { "type": "string", "maxLength": 800 },
+        "galleryImages": { "type": "array" },
+        "videoUrl": { "type": "string", "maxLength": 800 },
+        "categoryId": { "type": "string", "maxLength": 128 },
+        "categoryName": { "type": "string", "maxLength": 120 },
+        "reporterId": { "type": "string", "maxLength": 128 },
+        "reporterName": { "type": "string", "maxLength": 120 },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "stateId": { "type": "string", "maxLength": 128 },
+        "stateName": { "type": "string", "maxLength": 120 },
+        "districtId": { "type": "string", "maxLength": 128 },
+        "districtName": { "type": "string", "maxLength": 120 },
+        "constituencyId": { "type": "string", "maxLength": 128 },
+        "constituencyName": { "type": "string", "maxLength": 120 },
+        "mandalId": { "type": "string", "maxLength": 128 },
+        "mandalName": { "type": "string", "maxLength": 120 },
+        "villageId": { "type": "string", "maxLength": 128 },
+        "villageName": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["draft", "pending", "editor_reviewed", "published", "rejected", "scheduled", "unpublished"] },
+        "isBreaking": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" },
+        "isSponsored": { "type": "boolean" },
+        "sponsorLabel": { "type": "string", "maxLength": 120 },
+        "rejectionReason": { "type": "string", "maxLength": 500 },
+        "reviewNotes": { "type": "string", "maxLength": 500 },
+        "scheduledAt": { "type": "string", "maxLength": 64 },
+        "publishedAt": { "type": "string", "maxLength": 64 },
+        "viewsCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["headline", "shortSummary", "content", "categoryName", "reporterName", "authorId", "status", "isBreaking", "isFeatured", "isSponsored", "viewsCount", "createdAt", "updatedAt"]
+    },
+    "Reporter": {
+      "title": "Reporter",
+      "description": "Approved AADHYA NEWS field reporter or bureau correspondent.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "designation": { "type": "string", "maxLength": 100 },
+        "pressCardNo": { "type": "string", "maxLength": 64 },
+        "stateName": { "type": "string", "maxLength": 120 },
+        "districtName": { "type": "string", "maxLength": 120 },
+        "constituencyName": { "type": "string", "maxLength": 120 },
+        "mandalName": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["active", "inactive", "suspended"] },
+        "articlesCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "phone", "designation", "status", "articlesCount", "createdAt", "updatedAt"]
+    },
+    "ReporterRequest": {
+      "title": "ReporterRequest",
+      "description": "Pending registration request from a prospective reporter.",
+      "type": "object",
+      "properties": {
+        "applicantName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "experience": { "type": "string", "maxLength": 200 },
+        "idProofType": { "type": "string", "maxLength": 80 },
+        "stateName": { "type": "string", "maxLength": 120 },
+        "districtName": { "type": "string", "maxLength": 120 },
+        "mandalName": { "type": "string", "maxLength": 120 },
+        "sampleLink": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "reviewerNotes": { "type": "string", "maxLength": 500 },
+        "submittedByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["applicantName", "email", "phone", "status", "submittedByUid", "createdAt", "updatedAt"]
+    },
+    "ReporterNotification": {
+      "title": "ReporterNotification",
+      "description": "Workflow notification sent to a reporter upon approval or rejection.",
+      "type": "object",
+      "properties": {
+        "recipientUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "recipientName": { "type": "string", "maxLength": 120 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "message": { "type": "string", "minLength": 2, "maxLength": 600 },
+        "type": { "type": "string", "enum": ["approved", "rejected", "review", "info"] },
+        "relatedEntityId": { "type": "string", "maxLength": 128 },
+        "isRead": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientUid", "recipientName", "title", "message", "type", "isRead", "createdBy", "createdAt"]
+    },
+    "CitizenNews": {
+      "title": "CitizenNews",
+      "description": "Citizen journalism submission awaiting editorial review.",
+      "type": "object",
+      "properties": {
+        "headline": { "type": "string", "minLength": 3, "maxLength": 300 },
+        "summary": { "type": "string", "maxLength": 600 },
+        "content": { "type": "string", "maxLength": 20000 },
+        "senderName": { "type": "string", "maxLength": 120 },
+        "senderPhone": { "type": "string", "maxLength": 32 },
+        "locationText": { "type": "string", "maxLength": 200 },
+        "imageUrl": { "type": "string", "maxLength": 800 },
+        "videoUrl": { "type": "string", "maxLength": 800 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "converted"] },
+        "reviewNotes": { "type": "string", "maxLength": 500 },
+        "convertedNewsId": { "type": "string", "maxLength": 128 },
+        "submittedByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["headline", "content", "senderName", "locationText", "status", "submittedByUid", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Bilingual Telugu and English news category.",
+      "type": "object",
+      "properties": {
+        "nameEn": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "nameTe": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 100, "pattern": "^[a-z0-9\\-]+$" },
+        "description": { "type": "string", "maxLength": 300 },
+        "sortOrder": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nameEn", "nameTe", "slug", "sortOrder", "isActive", "createdAt", "updatedAt"]
+    },
+    "LocationNode": {
+      "title": "LocationNode",
+      "description": "Administrative location entity (state, district, constituency, mandal, or village).",
+      "type": "object",
+      "properties": {
+        "parentId": { "type": "string", "maxLength": 128 },
+        "parentName": { "type": "string", "maxLength": 120 },
+        "stateId": { "type": "string", "maxLength": 128 },
+        "districtId": { "type": "string", "maxLength": 128 },
+        "constituencyId": { "type": "string", "maxLength": 128 },
+        "mandalId": { "type": "string", "maxLength": 128 },
+        "nameEn": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "nameTe": { "type": "string", "maxLength": 120 },
+        "code": { "type": "string", "maxLength": 24 },
+        "seatType": { "type": "string", "maxLength": 40 },
+        "pincode": { "type": "string", "maxLength": 12 },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nameEn", "isActive", "createdAt", "updatedAt"]
+    },
+    "VideoNews": {
+      "title": "VideoNews",
+      "description": "Video bulletin entry.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "videoUrl": { "type": "string", "minLength": 4, "maxLength": 800 },
+        "thumbnailUrl": { "type": "string", "maxLength": 800 },
+        "duration": { "type": "string", "maxLength": 20 },
+        "categoryName": { "type": "string", "maxLength": 120 },
+        "reporterName": { "type": "string", "maxLength": 120 },
+        "isFeatured": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["draft", "published", "unpublished"] },
+        "viewsCount": { "type": "number" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "videoUrl", "status", "isFeatured", "viewsCount", "createdBy", "createdAt", "updatedAt"]
+    },
+    "LiveTvChannel": {
+      "title": "LiveTvChannel",
+      "description": "Live television broadcast stream configuration.",
+      "type": "object",
+      "properties": {
+        "channelName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "streamUrl": { "type": "string", "minLength": 4, "maxLength": 800 },
+        "streamType": { "type": "string", "enum": ["hls", "youtube", "dash", "other"] },
+        "thumbnailUrl": { "type": "string", "maxLength": 800 },
+        "tickerText": { "type": "string", "maxLength": 400 },
+        "isLive": { "type": "boolean" },
+        "isPrimary": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["channelName", "streamUrl", "streamType", "isLive", "isPrimary", "sortOrder", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "PushNotification": {
+      "title": "PushNotification",
+      "description": "Push notification campaign sent or queued for the Android app.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "body": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "imageUrl": { "type": "string", "maxLength": 800 },
+        "targetTopic": { "type": "string", "maxLength": 80 },
+        "targetNewsId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["draft", "queued", "scheduled", "sent", "failed"] },
+        "scheduledAt": { "type": "string", "maxLength": 64 },
+        "sentAt": { "type": "string", "maxLength": 64 },
+        "deliveryNote": { "type": "string", "maxLength": 300 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "targetTopic", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Advertisement": {
+      "title": "Advertisement",
+      "description": "Mobile app sponsorship banner or interstitial ad unit.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "advertiser": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "placement": { "type": "string", "enum": ["home_top", "feed_inline", "article_bottom", "splash", "live_tv_banner"] },
+        "format": { "type": "string", "enum": ["banner", "interstitial", "native"] },
+        "imageUrl": { "type": "string", "maxLength": 800 },
+        "targetUrl": { "type": "string", "maxLength": 800 },
+        "startDate": { "type": "string", "maxLength": 32 },
+        "endDate": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["active", "paused", "ended"] },
+        "impressions": { "type": "number" },
+        "clicks": { "type": "number" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "advertiser", "placement", "format", "status", "impressions", "clicks", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Poll": {
+      "title": "Poll",
+      "description": "Audience opinion poll with bounded options list.",
+      "type": "object",
+      "properties": {
+        "question": { "type": "string", "minLength": 3, "maxLength": 300 },
+        "options": { "type": "array" },
+        "status": { "type": "string", "enum": ["active", "closed", "draft"] },
+        "expiresAt": { "type": "string", "maxLength": 64 },
+        "totalVotes": { "type": "number" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["question", "options", "status", "totalVotes", "createdBy", "createdAt", "updatedAt"]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Uploaded or linked image/video asset metadata.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "url": { "type": "string", "minLength": 1, "maxLength": 800 },
+        "mimeType": { "type": "string", "maxLength": 100 },
+        "kind": { "type": "string", "enum": ["image", "video"] },
+        "sizeBytes": { "type": "number" },
+        "folder": { "type": "string", "maxLength": 80 },
+        "uploadedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "url", "mimeType", "kind", "sizeBytes", "folder", "uploadedBy", "createdAt", "updatedAt"]
+    },
+    "WordPressConfig": {
+      "title": "WordPressConfig",
+      "description": "WordPress REST API source configuration (credentials live strictly in server environment).",
+      "type": "object",
+      "properties": {
+        "siteName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "baseUrl": { "type": "string", "minLength": 8, "maxLength": 500 },
+        "defaultCategoryName": { "type": "string", "maxLength": 120 },
+        "defaultStatus": { "type": "string", "enum": ["draft", "pending"] },
+        "isActive": { "type": "boolean" },
+        "lastSyncAt": { "type": "string", "maxLength": 64 },
+        "lastSyncCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["siteName", "baseUrl", "defaultStatus", "isActive", "lastSyncCount", "createdAt", "updatedAt"]
+    },
+    "AppSettings": {
+      "title": "AppSettings",
+      "description": "Global application settings document for AADHYA NEWS.",
+      "type": "object",
+      "properties": {
+        "appName": { "type": "string", "maxLength": 120 },
+        "appNameTe": { "type": "string", "maxLength": 120 },
+        "tagline": { "type": "string", "maxLength": 200 },
+        "supportEmail": { "type": "string", "maxLength": 200 },
+        "supportPhone": { "type": "string", "maxLength": 40 },
+        "websiteUrl": { "type": "string", "maxLength": 400 },
+        "breakingTickerEnabled": { "type": "boolean" },
+        "citizenSubmissionsEnabled": { "type": "boolean" },
+        "reporterRegistrationEnabled": { "type": "boolean" },
+        "maintenanceMode": { "type": "boolean" },
+        "minAndroidVersion": { "type": "string", "maxLength": 32 },
+        "privacyPolicyUrl": { "type": "string", "maxLength": 400 },
+        "termsUrl": { "type": "string", "maxLength": 400 },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["appName", "breakingTickerEnabled", "citizenSubmissionsEnabled", "reporterRegistrationEnabled", "maintenanceMode", "updatedBy", "updatedAt"]
+    },
+    "BrandingSettings": {
+      "title": "BrandingSettings",
+      "description": "Public non-PII brand logo and app-open intro animation configuration.",
+      "type": "object",
+      "properties": {
+        "logoUrl": { "type": "string", "minLength": 1, "maxLength": 800 },
+        "logoShape": { "type": "string", "enum": ["square", "rounded"] },
+        "introEnabled": { "type": "boolean" },
+        "introStyle": { "type": "string", "enum": ["broadcast", "zoom", "curtain", "minimal"] },
+        "introTheme": { "type": "string", "enum": ["black", "crimson", "white"] },
+        "introDurationMs": { "type": "number", "minimum": 800, "maximum": 6000 },
+        "introTitle": { "type": "string", "maxLength": 80 },
+        "introSubtitle": { "type": "string", "maxLength": 160 },
+        "introShowSkip": { "type": "boolean" },
+        "introPlayback": { "type": "string", "enum": ["once_per_session", "every_open"] },
+        "teluguFont": { "type": "string", "enum": ["noto-sans-telugu", "noto-serif-telugu", "anek-telugu", "tiro-telugu", "mandali", "ramabhadra", "mallanna", "ntr", "baloo-tammudu-2"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["logoUrl", "logoShape", "introEnabled", "introStyle", "introTheme", "introDurationMs", "introTitle", "introSubtitle", "introShowSkip", "introPlayback", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable append-only audit log for publish, edit, delete, and security actions.",
+      "type": "object",
+      "properties": {
+        "action": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "module": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "entityId": { "type": "string", "maxLength": 128 },
+        "entityTitle": { "type": "string", "maxLength": 300 },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 200 },
+        "actorRole": { "type": "string", "maxLength": 40 },
+        "details": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["action", "module", "entityId", "entityTitle", "actorUid", "actorEmail", "actorRole", "createdAt"]
+    },
+    "BackupRecord": {
+      "title": "BackupRecord",
+      "description": "Metadata record of an executed backup export.",
+      "type": "object",
+      "properties": {
+        "label": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "format": { "type": "string", "enum": ["json", "csv"] },
+        "collectionsCount": { "type": "number" },
+        "recordsCount": { "type": "number" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["label", "format", "collectionsCount", "recordsCount", "createdBy", "actorEmail", "createdAt"]
+    },
+    "MetaFlag": {
+      "title": "MetaFlag",
+      "description": "Internal sentinel flag (e.g., one-time sample data seed marker).",
+      "type": "object",
+      "properties": {
+        "seeded": { "type": "boolean" },
+        "seededBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["seeded", "seededBy", "updatedAt"]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "Reader-saved article bookmark scoped to its owning user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "newsId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "headline": { "type": "string", "maxLength": 300 },
+        "coverImage": { "type": "string", "maxLength": 800 },
+        "categoryName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "newsId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": { "schema": { "$ref": "#/entities/Admin" }, "description": "Trusted admin registry." },
+    "/users/{userId}": { "schema": { "$ref": "#/entities/User" }, "description": "Staff and registered user accounts." },
+    "/roles/{roleId}": { "schema": { "$ref": "#/entities/Role" }, "description": "Role and permission definitions." },
+    "/news/{newsId}": { "schema": { "$ref": "#/entities/NewsArticle" }, "description": "Telugu news articles." },
+    "/reporters/{reporterId}": { "schema": { "$ref": "#/entities/Reporter" }, "description": "Approved reporter profiles." },
+    "/reporter_requests/{requestId}": { "schema": { "$ref": "#/entities/ReporterRequest" }, "description": "Reporter registration applications." },
+    "/reporter_notifications/{notifId}": { "schema": { "$ref": "#/entities/ReporterNotification" }, "description": "Reporter workflow notifications." },
+    "/citizen_news/{submissionId}": { "schema": { "$ref": "#/entities/CitizenNews" }, "description": "Citizen journalism submissions." },
+    "/news_categories/{categoryId}": { "schema": { "$ref": "#/entities/Category" }, "description": "News categories." },
+    "/states/{stateId}": { "schema": { "$ref": "#/entities/LocationNode" }, "description": "States." },
+    "/districts/{districtId}": { "schema": { "$ref": "#/entities/LocationNode" }, "description": "Districts." },
+    "/constituencies/{constituencyId}": { "schema": { "$ref": "#/entities/LocationNode" }, "description": "Constituencies." },
+    "/mandals/{mandalId}": { "schema": { "$ref": "#/entities/LocationNode" }, "description": "Mandals." },
+    "/villages/{villageId}": { "schema": { "$ref": "#/entities/LocationNode" }, "description": "Villages." },
+    "/bookmarks/{bookmarkId}": { "schema": { "$ref": "#/entities/Bookmark" }, "description": "Reader-saved article bookmarks." },
+    "/video_news/{videoId}": { "schema": { "$ref": "#/entities/VideoNews" }, "description": "Video news bulletins." },
+    "/live_tv/{channelId}": { "schema": { "$ref": "#/entities/LiveTvChannel" }, "description": "Live TV streams." },
+    "/notifications/{notificationId}": { "schema": { "$ref": "#/entities/PushNotification" }, "description": "Push notification campaigns." },
+    "/advertisements/{adId}": { "schema": { "$ref": "#/entities/Advertisement" }, "description": "Advertisements." },
+    "/polls/{pollId}": { "schema": { "$ref": "#/entities/Poll" }, "description": "Reader polls." },
+    "/media/{mediaId}": { "schema": { "$ref": "#/entities/MediaAsset" }, "description": "Media library metadata." },
+    "/wordpress_config/{configId}": { "schema": { "$ref": "#/entities/WordPressConfig" }, "description": "WordPress API sources." },
+    "/app_settings/branding": { "schema": { "$ref": "#/entities/BrandingSettings" }, "description": "Public non-PII logo and app-open intro animation config." },
+    "/app_settings/{settingId}": { "schema": { "$ref": "#/entities/AppSettings" }, "description": "App configuration settings." },
+    "/audit_logs/{logId}": { "schema": { "$ref": "#/entities/AuditLog" }, "description": "Immutable audit log entries." },
+    "/backups/{backupId}": { "schema": { "$ref": "#/entities/BackupRecord" }, "description": "Backup export history." },
+    "/meta/{metaId}": { "schema": { "$ref": "#/entities/MetaFlag" }, "description": "One-time sentinel markers." }
+  }
+}
